@@ -89,21 +89,28 @@
 </div>
 
 <script>
-// ==================== DANH SÁCH ẢNH CỦA MÀY ====================
-// Thay các tên file bên dưới bằng tên file mày đã upload trong folder images/
+// ==================== DANH SÁCH ẢNH GỐC CỦA MÀY (20 ảnh) ====================
 const minhImages = [
-    "./images/001.jpg",           // ← ảnh đầu tiên mày upload
-    "./images/photo_1.jpg",       // ← thêm tên file mày upload
-    "./images/photo_2.jpg",
-    "./images/photo_3.jpg",
-    "./images/photo_15.jpg",
-    "./images/photo_19.jpg",
-    "./images/photo_26.jpg",
-    "./images/photo_27.jpg",
-    "./images/photo_39.jpg",
-    "./images/photo_44.jpg",
-    "./images/photo_8.jpg"
-    // Thêm bao nhiêu cũng được, code sẽ tự random
+    "./images/photo_1_2026-04-21_11-34-56.jpg",
+    "./images/photo_2_2026-04-21_11-34-56.jpg",
+    "./images/photo_3_2026-04-21_11-34-56.jpg",
+    "./images/photo_4_2026-04-21_11-34-56.jpg",
+    "./images/photo_5_2026-04-21_11-34-56.jpg",
+    "./images/photo_6_2026-04-21_11-34-56.jpg",
+    "./images/photo_7_2026-04-21_11-34-56.jpg",
+    "./images/photo_8_2026-04-21_11-34-56.jpg",
+    "./images/photo_9_2026-04-21_11-34-56.jpg",
+    "./images/photo_10_2026-04-21_11-34-56.jpg",
+    "./images/photo_11_2026-04-21_11-34-56.jpg",
+    "./images/photo_12_2026-04-21_11-34-56.jpg",
+    "./images/photo_13_2026-04-21_11-34-56.jpg",
+    "./images/photo_14_2026-04-21_11-34-56.jpg",
+    "./images/photo_15_2026-04-21_11-34-56.jpg",
+    "./images/photo_16_2026-04-21_11-34-56.jpg",
+    "./images/photo_17_2026-04-21_11-34-56.jpg",
+    "./images/photo_18_2026-04-21_11-34-56.jpg",
+    "./images/photo_19_2026-04-21_11-34-56.jpg",
+    "./images/photo_20_2026-04-21_11-34-56.jpg"
 ];
 
 // ==================== BÀI VIẾT DÍ DỎM CỦA MINHBU ====================
@@ -114,7 +121,7 @@ let posts = [
         avatar: "🧔",
         time: "12 phút",
         content: "Hôm nay định dậy sớm tập gym… nhưng giường nó ôm mình chặt quá nên mình thua cuộc 🛏️😂",
-        image: minhImages[0],   // Dùng ảnh mày upload
+        image: minhImages[0],
         likes: 124,
         liked: false
     },
@@ -124,7 +131,7 @@ let posts = [
         avatar: "🧔",
         time: "1 giờ",
         content: "Cố giảm cân nhưng pizza tự động gọi tên mình: 'Minhbu ơi anh đây nè' 🍕😭",
-        image: minhImages[1] || "https://picsum.photos/id/201/600/400",
+        image: minhImages[1],
         likes: 87,
         liked: false
     },
@@ -134,7 +141,7 @@ let posts = [
         avatar: "🧔",
         time: "3 giờ",
         content: "Vừa giảm được 2kg… bằng cách không ăn gì cả ngày. Giờ đang đói đến mức muốn khóc 🍞😭",
-        image: minhImages[2] || "https://picsum.photos/id/251/600/400",
+        image: minhImages[2],
         likes: 203,
         liked: false
     },
@@ -144,7 +151,7 @@ let posts = [
         avatar: "🧔",
         time: "Hôm qua",
         content: "Vừa 'làm giàu' bằng cách mua vé số... Kết quả: vẫn nghèo nhưng có thêm hy vọng 😂💸",
-        image: minhImages[3] || "https://picsum.photos/id/160/600/400",
+        image: minhImages[3],
         likes: 156,
         liked: false
     },
@@ -154,7 +161,7 @@ let posts = [
         avatar: "🧔",
         time: "2 ngày trước",
         content: "Cố gắng ngủ sớm nhưng não nó lại mở chế độ 'nhớ hết mọi thứ xấu hổ từ năm 2015' 🧠💀",
-        image: minhImages[4] || "https://picsum.photos/id/106/600/400",
+        image: minhImages[4],
         likes: 89,
         liked: false
     }
@@ -218,7 +225,7 @@ function postNow() {
         avatar: "🧔",
         time: "vừa xong",
         content: text,
-        image: getRandomImage(),   // Tự động lấy ảnh từ folder mày
+        image: getRandomImage(),
         likes: 0,
         liked: false
     };
@@ -244,19 +251,4 @@ function hideMoodModal() {
 function selectMood(emoji, text) {
     hideMoodModal();
     document.getElementById('compose').classList.remove('hidden');
-    document.getElementById('postText').value = emoji + " " + text + "\n\n";
-    document.getElementById('postText').focus();
-}
-
-function navigate(page) {
-    alert("Chức năng này đang hoạt động (demo) 👍");
-    if (page === 0) renderFeed();
-}
-
-// Khởi động
-renderFeed();
-console.log("%c✅ Minhbu Threads đã load thành công! (đã dùng ảnh từ images/ của mày)", "color:#e11d48; font-size:16px");
-</script>
-
-</body>
-</html>
+    document.getElementById('postText').value = emoji + " "
