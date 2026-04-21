@@ -7,18 +7,215 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        body { font-family: 'Inter', system_ui, sans-serif; }
-        .logo-font { font-family: 'Poppins', sans-serif; font-weight: 700; letter-spacing: -0.025em; }
-        .threads-post:hover { background-color: #18181b; }
-        .nav-item:hover { background-color: #27272a; border-radius: 9999px; }
-        .nav-item.active { background-color: #27272a; border-radius: 9999px; font-weight: 600; }
-        .post-action:hover { color: #e11d48; }
-        .post-action.liked { color: #e11d48; }
-        .threads-header { backdrop-filter: blur(12px); background: rgba(9, 9, 11, 0.95); }
+        body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        .post { transition: all 0.2s; }
+        .post:hover { background-color: #18181b; }
+        .like-btn.liked { color: #e11d48; animation: heartBeat 0.3s; }
+        @keyframes heartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
     </style>
 </head>
 <body class="bg-zinc-950 text-zinc-200">
-    <!-- Toàn bộ code web Minhbu + Cảm xúc hôm nay đã có sẵn -->
-    <!-- (Vì code rất dài, mình sẽ đưa file đầy đủ cho bạn) -->
+
+<div class="max-w-7xl mx-auto flex min-h-screen">
+    <!-- Sidebar -->
+    <div class="w-64 fixed h-screen border-r border-zinc-800 p-4">
+        <div class="flex items-center gap-3 mb-8 px-4">
+            <i class="fa-brands fa-threads text-4xl"></i>
+            <span class="text-3xl font-bold logo-font">Threads</span>
+        </div>
+        <nav class="space-y-2">
+            <a onclick="navigate(0)" class="nav-item flex items-center gap-4 px-4 py-3 rounded-3xl text-xl font-medium active"><i class="fa-solid fa-house"></i> Trang chủ</a>
+            <a onclick="navigate(1)" class="nav-item flex items-center gap-4 px-4 py-3 rounded-3xl text-xl font-medium"><i class="fa-solid fa-magnifying-glass"></i> Khám phá</a>
+            <a onclick="showMoodModal()" class="nav-item flex items-center gap-4 px-4 py-3 rounded-3xl text-xl font-medium bg-rose-500 text-white"><i class="fa-solid fa-face-smile"></i> Cảm xúc hôm nay</a>
+            <a onclick="navigate(3)" class="nav-item flex items-center gap-4 px-4 py-3 rounded-3xl text-xl font-medium"><i class="fa-solid fa-bell"></i> Hoạt động</a>
+            <a onclick="navigate(4)" class="nav-item flex items-center gap-4 px-4 py-3 rounded-3xl text-xl font-medium"><i class="fa-solid fa-bookmark"></i> Đã lưu</a>
+            <a onclick="navigate(5)" class="nav-item flex items-center gap-4 px-4 py-3 rounded-3xl text-xl font-medium"><i class="fa-solid fa-user"></i> Minhbu</a>
+        </nav>
+        <button onclick="showCompose()" class="mt-8 w-full bg-white text-black font-bold py-4 rounded-3xl text-xl flex items-center justify-center gap-3">
+            <i class="fa-solid fa-feather"></i> Viết bài
+        </button>
+    </div>
+
+    <!-- Main Feed -->
+    <div class="flex-1 ml-64 max-w-[620px] border-x border-zinc-800">
+        <div class="sticky top-0 bg-zinc-950 border-b border-zinc-800 p-4 flex items-center justify-between z-50">
+            <h1 class="text-2xl font-bold">Minhbu Threads</h1>
+            <div class="flex items-center gap-2">
+                <span class="text-sm text-zinc-400">@minhbu</span>
+            </div>
+        </div>
+
+        <!-- Compose -->
+        <div id="compose" class="hidden border-b border-zinc-800 p-4">
+            <textarea id="postText" rows="3" class="w-full bg-transparent outline-none text-lg resize-none" placeholder="Hôm nay Minhbu đang cảm thấy..."></textarea>
+            <div class="flex justify-between items-center">
+                <button onclick="addImageToPost()" class="text-rose-500"><i class="fa-solid fa-image"></i></button>
+                <button onclick="postNow()" class="bg-rose-500 hover:bg-rose-600 px-8 py-2 rounded-3xl font-bold">Đăng</button>
+            </div>
+        </div>
+
+        <!-- Feed -->
+        <div id="feed" class="divide-y divide-zinc-800"></div>
+    </div>
+
+    <!-- Right sidebar -->
+    <div class="w-80 hidden lg:block p-4">
+        <div class="bg-zinc-900 rounded-3xl p-4 mb-6">
+            <h3 class="font-bold mb-4">Cảm xúc hôm nay của Minhbu</h3>
+            <button onclick="showMoodModal()" class="w-full py-3 bg-zinc-800 hover:bg-zinc-700 rounded-2xl flex items-center justify-center gap-3 text-lg">
+                <span id="currentMood">😂</span> Chọn mood dí dỏm
+            </button>
+        </div>
+        <div class="text-zinc-400 text-sm">Made with ❤️ by Minhbu • 2026</div>
+    </div>
+</div>
+
+<!-- Mood Modal -->
+<div id="moodModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[9999]">
+    <div class="bg-zinc-900 rounded-3xl p-8 max-w-md w-full mx-4">
+        <h2 class="text-2xl font-bold mb-6 text-center">Cảm xúc hôm nay của Minhbu?</h2>
+        <div class="grid grid-cols-4 gap-4">
+            <button onclick="selectMood('😊','Vui như trúng số')" class="text-5xl hover:scale-110 transition">😊</button>
+            <button onclick="selectMood('🥹','Buồn nhưng vẫn đẹp trai')" class="text-5xl hover:scale-110 transition">🥹</button>
+            <button onclick="selectMood('😤','Tức vì pizza hết')" class="text-5xl hover:scale-110 transition">😤</button>
+            <button onclick="selectMood('😂','Tự hài hước bản thân')" class="text-5xl hover:scale-110 transition">😂</button>
+            <button onclick="selectMood('🥰','Yêu đời quá trời')" class="text-5xl hover:scale-110 transition">🥰</button>
+            <button onclick="selectMood('😭','Đói vì giảm cân')" class="text-5xl hover:scale-110 transition">😭</button>
+            <button onclick="selectMood('🌈','Hy vọng như vé số')" class="text-5xl hover:scale-110 transition">🌈</button>
+            <button onclick="selectMood('💪','Năng lượng cà phê')" class="text-5xl hover:scale-110 transition">💪</button>
+        </div>
+        <button onclick="hideMoodModal()" class="mt-8 w-full py-4 text-zinc-400">Đóng</button>
+    </div>
+</div>
+
+<script>
+// Dữ liệu bài viết dí dỏm của Minhbu
+let posts = [
+    {
+        id: 1,
+        user: "Minhbu",
+        avatar: "🧔",
+        time: "12 phút",
+        content: "Hôm nay định dậy sớm tập gym… nhưng giường nó ôm mình chặt quá nên mình thua cuộc 🛏️😂",
+        image: "https://picsum.photos/id/1015/600/400",
+        likes: 124,
+        liked: false
+    },
+    {
+        id: 2,
+        user: "Minhbu",
+        avatar: "🧔",
+        time: "1 giờ",
+        content: "Cố giảm cân nhưng pizza tự động gọi tên mình: 'Minhbu ơi anh đây nè' 🍕😭",
+        image: "https://picsum.photos/id/201/600/400",
+        likes: 87,
+        liked: false
+    },
+    {
+        id: 3,
+        user: "Minhbu",
+        avatar: "🧔",
+        time: "3 giờ",
+        content: "Vừa giảm được 2kg… bằng cách không ăn gì cả ngày. Giờ đang đói đến mức muốn khóc 🍞😭",
+        image: "https://picsum.photos/id/251/600/400",
+        likes: 203,
+        liked: false
+    }
+];
+
+function renderFeed() {
+    const feed = document.getElementById('feed');
+    feed.innerHTML = '';
+    posts.forEach(post => {
+        const postHTML = `
+        <div class="post p-4">
+            <div class="flex gap-4">
+                <div class="text-3xl">${post.avatar}</div>
+                <div class="flex-1">
+                    <div class="flex justify-between">
+                        <div>
+                            <span class="font-bold">${post.user}</span>
+                            <span class="text-zinc-500 text-sm ml-2">@minhbu • ${post.time}</span>
+                        </div>
+                    </div>
+                    <p class="mt-2 text-lg">${post.content}</p>
+                    ${post.image ? `<img src="${post.image}" class="mt-4 rounded-2xl w-full">` : ''}
+                    <div class="flex justify-between mt-4 text-xl text-zinc-400">
+                        <button onclick="likePost(${post.id}, this)" class="flex items-center gap-2 like-btn ${post.liked ? 'liked' : ''}">
+                            <i class="fa-solid fa-heart"></i> <span>${post.likes}</span>
+                        </button>
+                        <button onclick="commentPost(${post.id})" class="flex items-center gap-2"><i class="fa-solid fa-comment"></i></button>
+                        <button class="flex items-center gap-2"><i class="fa-solid fa-retweet"></i></button>
+                        <button class="flex items-center gap-2"><i class="fa-solid fa-bookmark"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+        feed.innerHTML += postHTML;
+    });
+}
+
+function likePost(id, el) {
+    const post = posts.find(p => p.id === id);
+    post.liked = !post.liked;
+    if (post.liked) post.likes++;
+    else post.likes--;
+    renderFeed();
+}
+
+function commentPost(id) {
+    const text = prompt("Bình luận của bạn:");
+    if (text) alert("Đã comment: " + text);
+}
+
+function postNow() {
+    const text = document.getElementById('postText').value.trim();
+    if (!text) return;
+    const newPost = {
+        id: Date.now(),
+        user: "Minhbu",
+        avatar: "🧔",
+        time: "vừa xong",
+        content: text,
+        image: "https://picsum.photos/id/" + (Math.floor(Math.random()*100)+300) + "/600/400",
+        likes: 0,
+        liked: false
+    };
+    posts.unshift(newPost);
+    renderFeed();
+    document.getElementById('compose').classList.add('hidden');
+    document.getElementById('postText').value = '';
+    alert("✅ Đăng bài thành công! Minhbu dí dỏm quá 😂");
+}
+
+function showCompose() {
+    document.getElementById('compose').classList.toggle('hidden');
+}
+
+function showMoodModal() {
+    document.getElementById('moodModal').classList.remove('hidden');
+}
+
+function hideMoodModal() {
+    document.getElementById('moodModal').classList.add('hidden');
+}
+
+function selectMood(emoji, text) {
+    hideMoodModal();
+    document.getElementById('compose').classList.remove('hidden');
+    document.getElementById('postText').value = emoji + " " + text + "\n\n";
+    document.getElementById('postText').focus();
+}
+
+function navigate(page) {
+    alert("Chức năng này đang hoạt động (demo) 👍");
+    if (page === 0) renderFeed();
+}
+
+// Khởi động
+renderFeed();
+console.log("%c✅ Minhbu Threads đã load thành công!", "color:#e11d48; font-size:16px");
+</script>
+
 </body>
 </html>
