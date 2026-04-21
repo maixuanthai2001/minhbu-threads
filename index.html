@@ -89,7 +89,7 @@
 </div>
 
 <script>
-// ==================== DANH SÁCH ẢNH GỐC CỦA MÀY (20 ảnh) ====================
+// ==================== 20 ẢNH GỐC CỦA MÀY ====================
 const minhImages = [
     "./images/photo_1_2026-04-21_11-34-56.jpg",
     "./images/photo_2_2026-04-21_11-34-56.jpg",
@@ -113,7 +113,7 @@ const minhImages = [
     "./images/photo_20_2026-04-21_11-34-56.jpg"
 ];
 
-// ==================== BÀI VIẾT DÍ DỎM CỦA MINHBU ====================
+// ==================== BÀI VIẾT (dùng ảnh mày upload) ====================
 let posts = [
     {
         id: 1,
@@ -187,7 +187,7 @@ function renderFeed() {
                         </div>
                     </div>
                     <p class="mt-2 text-lg">${post.content}</p>
-                    ${post.image ? `<img src="${post.image}" class="mt-4 rounded-2xl w-full" onerror="this.src='https://picsum.photos/id/201/600/400'">` : ''}
+                    <img src="${post.image}" class="mt-4 rounded-2xl w-full" style="max-height: 400px; object-fit: cover;">
                     <div class="flex justify-between mt-4 text-xl text-zinc-400">
                         <button onclick="likePost(${post.id}, this)" class="flex items-center gap-2 like-btn ${post.liked ? 'liked' : ''}">
                             <i class="fa-solid fa-heart"></i> <span>${post.likes}</span>
@@ -251,4 +251,19 @@ function hideMoodModal() {
 function selectMood(emoji, text) {
     hideMoodModal();
     document.getElementById('compose').classList.remove('hidden');
-    document.getElementById('postText').value = emoji + " "
+    document.getElementById('postText').value = emoji + " " + text + "\n\n";
+    document.getElementById('postText').focus();
+}
+
+function navigate(page) {
+    alert("Chức năng này đang hoạt động (demo) 👍");
+    if (page === 0) renderFeed();
+}
+
+// Khởi động
+renderFeed();
+console.log("%c✅ Minhbu Threads đã load thành công! (CHỈ dùng ảnh mày upload, không có picsum)", "color:#e11d48; font-size:16px");
+</script>
+
+</body>
+</html>
