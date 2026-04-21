@@ -21,7 +21,7 @@
     <div class="w-64 fixed h-screen border-r border-zinc-800 p-4">
         <div class="flex items-center gap-3 mb-8 px-4">
             <i class="fa-brands fa-threads text-4xl"></i>
-            <span class="text-3xl font-bold logo-font">Threads</span>
+            <span class="text-3xl font-bold">Threads</span>
         </div>
         <nav class="space-y-2">
             <a onclick="navigate(0)" class="nav-item flex items-center gap-4 px-4 py-3 rounded-3xl text-xl font-medium active"><i class="fa-solid fa-house"></i> Trang chủ</a>
@@ -66,7 +66,7 @@
                 <span id="currentMood">😂</span> Chọn mood dí dỏm
             </button>
         </div>
-        <div class="text-zinc-400 text-sm">Made with ❤️ by Minhbu • 2026</div>
+        <div class="text-zinc-400 text-sm">Được xây dựng với ❤️ bởi Minhbu • 2026</div>
     </div>
 </div>
 
@@ -89,7 +89,24 @@
 </div>
 
 <script>
-// Dữ liệu bài viết dí dỏm của Minhbu
+// ==================== DANH SÁCH ẢNH CỦA MÀY ====================
+// Thay các tên file bên dưới bằng tên file mày đã upload trong folder images/
+const minhImages = [
+    "./images/001.jpg",           // ← ảnh đầu tiên mày upload
+    "./images/photo_1.jpg",       // ← thêm tên file mày upload
+    "./images/photo_2.jpg",
+    "./images/photo_3.jpg",
+    "./images/photo_15.jpg",
+    "./images/photo_19.jpg",
+    "./images/photo_26.jpg",
+    "./images/photo_27.jpg",
+    "./images/photo_39.jpg",
+    "./images/photo_44.jpg",
+    "./images/photo_8.jpg"
+    // Thêm bao nhiêu cũng được, code sẽ tự random
+];
+
+// ==================== BÀI VIẾT DÍ DỎM CỦA MINHBU ====================
 let posts = [
     {
         id: 1,
@@ -97,7 +114,7 @@ let posts = [
         avatar: "🧔",
         time: "12 phút",
         content: "Hôm nay định dậy sớm tập gym… nhưng giường nó ôm mình chặt quá nên mình thua cuộc 🛏️😂",
-        image: "https://picsum.photos/id/1015/600/400",
+        image: minhImages[0],   // Dùng ảnh mày upload
         likes: 124,
         liked: false
     },
@@ -107,7 +124,7 @@ let posts = [
         avatar: "🧔",
         time: "1 giờ",
         content: "Cố giảm cân nhưng pizza tự động gọi tên mình: 'Minhbu ơi anh đây nè' 🍕😭",
-        image: "https://picsum.photos/id/201/600/400",
+        image: minhImages[1] || "https://picsum.photos/id/201/600/400",
         likes: 87,
         liked: false
     },
@@ -117,11 +134,35 @@ let posts = [
         avatar: "🧔",
         time: "3 giờ",
         content: "Vừa giảm được 2kg… bằng cách không ăn gì cả ngày. Giờ đang đói đến mức muốn khóc 🍞😭",
-        image: "https://picsum.photos/id/251/600/400",
+        image: minhImages[2] || "https://picsum.photos/id/251/600/400",
         likes: 203,
+        liked: false
+    },
+    {
+        id: 4,
+        user: "Minhbu",
+        avatar: "🧔",
+        time: "Hôm qua",
+        content: "Vừa 'làm giàu' bằng cách mua vé số... Kết quả: vẫn nghèo nhưng có thêm hy vọng 😂💸",
+        image: minhImages[3] || "https://picsum.photos/id/160/600/400",
+        likes: 156,
+        liked: false
+    },
+    {
+        id: 5,
+        user: "Minhbu",
+        avatar: "🧔",
+        time: "2 ngày trước",
+        content: "Cố gắng ngủ sớm nhưng não nó lại mở chế độ 'nhớ hết mọi thứ xấu hổ từ năm 2015' 🧠💀",
+        image: minhImages[4] || "https://picsum.photos/id/106/600/400",
+        likes: 89,
         liked: false
     }
 ];
+
+function getRandomImage() {
+    return minhImages[Math.floor(Math.random() * minhImages.length)];
+}
 
 function renderFeed() {
     const feed = document.getElementById('feed');
@@ -139,7 +180,7 @@ function renderFeed() {
                         </div>
                     </div>
                     <p class="mt-2 text-lg">${post.content}</p>
-                    ${post.image ? `<img src="${post.image}" class="mt-4 rounded-2xl w-full">` : ''}
+                    ${post.image ? `<img src="${post.image}" class="mt-4 rounded-2xl w-full" onerror="this.src='https://picsum.photos/id/201/600/400'">` : ''}
                     <div class="flex justify-between mt-4 text-xl text-zinc-400">
                         <button onclick="likePost(${post.id}, this)" class="flex items-center gap-2 like-btn ${post.liked ? 'liked' : ''}">
                             <i class="fa-solid fa-heart"></i> <span>${post.likes}</span>
@@ -177,7 +218,7 @@ function postNow() {
         avatar: "🧔",
         time: "vừa xong",
         content: text,
-        image: "https://picsum.photos/id/" + (Math.floor(Math.random()*100)+300) + "/600/400",
+        image: getRandomImage(),   // Tự động lấy ảnh từ folder mày
         likes: 0,
         liked: false
     };
@@ -214,7 +255,7 @@ function navigate(page) {
 
 // Khởi động
 renderFeed();
-console.log("%c✅ Minhbu Threads đã load thành công!", "color:#e11d48; font-size:16px");
+console.log("%c✅ Minhbu Threads đã load thành công! (đã dùng ảnh từ images/ của mày)", "color:#e11d48; font-size:16px");
 </script>
 
 </body>
